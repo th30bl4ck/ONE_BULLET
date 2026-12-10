@@ -1,11 +1,22 @@
 {
   "FolderOrderSettings":[
+    {"name":"door_objects","order":1,"path":"folders/Objects/random_rooms_objects/door_objects.yy",},
+    {"name":"spawn_point_objects","order":2,"path":"folders/Objects/random_rooms_objects/spawn_point_objects.yy",},
     {"name":"area_2","order":1,"path":"folders/Sprites/Items_sprites/area_2.yy",},
   ],
   "ResourceOrderSettings":[
     {"name":"obj_boss_music_trigger","order":1,"path":"objects/obj_boss_music_trigger/obj_boss_music_trigger.yy",},
     {"name":"obj_enemy_shield","order":2,"path":"objects/obj_enemy_shield/obj_enemy_shield.yy",},
     {"name":"obj_enemy_shielder","order":1,"path":"objects/obj_enemy_shielder/obj_enemy_shielder.yy",},
+    {"name":"obj_room1_changer_east","order":1,"path":"objects/obj_room1_changer_east/obj_room1_changer_east.yy",},
+    {"name":"obj_room1_changer_north","order":2,"path":"objects/obj_room1_changer_north/obj_room1_changer_north.yy",},
+    {"name":"obj_room1_changer_south","order":3,"path":"objects/obj_room1_changer_south/obj_room1_changer_south.yy",},
+    {"name":"obj_room1_changer_west","order":4,"path":"objects/obj_room1_changer_west/obj_room1_changer_west.yy",},
+    {"name":"obj_spawn_east","order":1,"path":"objects/obj_spawn_east/obj_spawn_east.yy",},
+    {"name":"obj_spawn_north","order":2,"path":"objects/obj_spawn_north/obj_spawn_north.yy",},
+    {"name":"obj_spawn_south","order":3,"path":"objects/obj_spawn_south/obj_spawn_south.yy",},
+    {"name":"obj_spawn_west","order":4,"path":"objects/obj_spawn_west/obj_spawn_west.yy",},
+    {"name":"particle_rock","order":1,"path":"particles/particle_rock/particle_rock.yy",},
     {"name":"snd_area2_combat","order":2,"path":"sounds/snd_area2_combat/snd_area2_combat.yy",},
     {"name":"snd_boss1","order":1,"path":"sounds/snd_boss1/snd_boss1.yy",},
     {"name":"spr_chicken_pox","order":2,"path":"sprites/spr_chicken_pox/spr_chicken_pox.yy",},

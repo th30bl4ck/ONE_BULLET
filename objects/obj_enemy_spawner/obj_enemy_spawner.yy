@@ -1,10 +1,7 @@
 {
   "$GMObject":"",
   "%Name":"obj_enemy_spawner",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "eventList":[],
   "managed":true,
   "name":"obj_enemy_spawner",
   "overriddenProperties":[],
@@ -26,11 +23,20 @@
   "physicsShape":1,
   "physicsShapePoints":[],
   "physicsStartAwake":true,
-  "properties":[],
+  "properties":[
+    {"$GMObjectProperty":"v2","%Name":"enemy_obj","filters":[],"listItems":[],"multiselect":false,"name":"enemy_obj","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"obj_enemy_walker","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"spawn_interval","filters":[],"listItems":[],"multiselect":false,"name":"spawn_interval","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"game_get_speed(gamespeed_fps) * 2","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"max_active","filters":[],"listItems":[],"multiselect":false,"name":"max_active","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"6","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"total_spawns","filters":[],"listItems":[],"multiselect":false,"name":"total_spawns","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"-1","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"debug_draw_zone","filters":[],"listItems":[],"multiselect":false,"name":"debug_draw_zone","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"true","varType":0,},
+  ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_invisable",
+    "path":"sprites/spr_invisable/spr_invisable.yy",
+  },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }
