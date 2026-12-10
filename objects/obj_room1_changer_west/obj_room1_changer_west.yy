@@ -10,8 +10,8 @@
   "name":"obj_room1_changer_west",
   "overriddenProperties":[],
   "parent":{
-    "name":"random_rooms_objects",
-    "path":"folders/Objects/random_rooms_objects.yy",
+    "name":"door_objects",
+    "path":"folders/Objects/random_rooms_objects/door_objects.yy",
   },
   "parentObjectId":{
     "name":"obj_door_parent",
