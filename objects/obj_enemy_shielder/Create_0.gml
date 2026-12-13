@@ -1,7 +1,7 @@
 event_inherited();
 
 move_speed = 0.5;
-hp = 20;
+hp = 30;
 xp_value = 5; 
 image_xscale = 2;   
 image_yscale = 2;
