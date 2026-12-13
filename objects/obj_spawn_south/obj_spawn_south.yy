@@ -8,8 +8,8 @@
   "name":"obj_spawn_south",
   "overriddenProperties":[],
   "parent":{
-    "name":"random_rooms_objects",
-    "path":"folders/Objects/random_rooms_objects.yy",
+    "name":"spawn_point_objects",
+    "path":"folders/Objects/random_rooms_objects/spawn_point_objects.yy",
   },
   "parentObjectId":{
     "name":"obj_room_spawn",

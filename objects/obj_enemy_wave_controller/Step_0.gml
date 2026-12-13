@@ -73,7 +73,34 @@ if (wave_enemy_spawned < wave_enemy_total)
             obj_enemy_shielder
         );
 
-        var spawn_pos = scr_nav_get_enemy_spawn_position(spawn_min_player_distance, spawn_attempts);
+
+        var spawn_pos = { x: 0, y: 0, found: false };
+        var area_count = instance_number(obj_enemy_spawner);
+
+        if (area_count > 0)
+        {
+            var attempts = max(1, floor(spawn_attempts));
+
+            repeat (attempts)
+            {
+                var area = instance_find(obj_enemy_spawner, irandom(area_count - 1));
+
+                var pad_x = min(16, max(0, (area.bbox_right - area.bbox_left) * 0.5));
+                var pad_y = min(16, max(0, (area.bbox_bottom - area.bbox_top) * 0.5));
+                var spawn_x = random_range(area.bbox_left + pad_x, area.bbox_right - pad_x);
+                var spawn_y = random_range(area.bbox_top + pad_y, area.bbox_bottom - pad_y);
+
+                if (!scr_nav_is_point_walkable(spawn_x, spawn_y))
+                    continue;
+
+                if (instance_exists(obj_player)
+                    && point_distance(spawn_x, spawn_y, obj_player.x, obj_player.y) < spawn_min_player_distance)
+                    continue;
+
+                spawn_pos = { x: spawn_x, y: spawn_y, found: true };
+                break;
+            }
+        }
 
         if (spawn_pos.found)
         {
@@ -84,7 +111,7 @@ if (wave_enemy_spawned < wave_enemy_total)
         }
         else
         {
-            show_debug_message("Enemy spawn failed: no walkable navigation cell found.");
+            show_debug_message("Enemy spawn failed: no valid position found in an obj_enemy_spawner area.");
         }
     }
 }

@@ -10,8 +10,8 @@
   "name":"obj_door_parent",
   "overriddenProperties":[],
   "parent":{
-    "name":"random_rooms_objects",
-    "path":"folders/Objects/random_rooms_objects.yy",
+    "name":"door_objects",
+    "path":"folders/Objects/random_rooms_objects/door_objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,
