@@ -8,5 +8,3 @@ image_index = 0;
 
 _unlocked_prev = unlocked;
 _opening = false;
-
-
