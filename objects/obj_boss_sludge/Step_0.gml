@@ -10,7 +10,7 @@ if (state == "dead")
 
     if (death_timer <= 0)
     {
-        instance_destroy();
+        sprite_index = spr_boss_after_defeat;
     }
 
     exit;
