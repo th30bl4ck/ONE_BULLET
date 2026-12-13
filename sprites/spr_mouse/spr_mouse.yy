@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"objects_sprites",
-    "path":"folders/Sprites/objects_sprites.yy",
+    "name":"decor_sprites",
+    "path":"folders/Sprites/decor_sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

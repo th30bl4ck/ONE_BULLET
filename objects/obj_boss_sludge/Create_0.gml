@@ -24,7 +24,7 @@ spit_count = 3;
 spit_spread = 18;
 
 hit_flash_timer = 0;
-death_timer = room_speed * 2;
+death_timer = 500;
 touch_damage_cooldown = 0;
 
 sprite_index = spr_boss_idle;
