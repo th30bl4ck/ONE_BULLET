@@ -1,4 +1,4 @@
-max_hp = 500;
+max_hp = 700;
 hp = max_hp;
 boss_name = "EMPEROR OF OOZE";
 
