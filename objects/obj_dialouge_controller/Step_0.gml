@@ -24,6 +24,7 @@ if (active && array_length(dialogue_lines) > 0)
             {
                 active = false;
                 line_index = 0;
+                portrait = -1;
             }
         }
     }

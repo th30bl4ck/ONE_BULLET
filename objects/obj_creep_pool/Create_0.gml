@@ -1,6 +1,10 @@
-life_max = room_speed * 2;
+life_max = room_speed * 3;
 life = life_max;
 
-radius = 40;
-damage = 4;
-slow_amount = 0.05;
+radius = 70;
+
+damage = 5;
+slow_amount = 0.2;
+
+damage_tick = room_speed * 0.5;
+damage_timer = 0;
