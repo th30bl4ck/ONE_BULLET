@@ -18,8 +18,26 @@ audio_play_sound(snd_fire_bullet,1, false);
 has_liquid_lead = false;
 liquid_lead_pool = noone;
 
-global.bullet_damage = 1000;
+global.bullet_damage = 0;
 
 has_liquid_lead = false;
 liquid_trail_timer = 0;
-liquid_trail_delay = 2;
+liquid_trail_delay = 3;
+liquid_lead_pool = noone;
+
+if (has_liquid_lead && state == "fired") {
+
+    liquid_trail_timer--;
+
+    if (liquid_trail_timer <= 0) {
+
+        var pool = instance_create_layer(
+            x,
+            y,
+            "Instances",
+            obj_creep_pool
+        );
+
+        liquid_trail_timer = liquid_trail_delay;
+    }
+}
