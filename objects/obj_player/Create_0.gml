@@ -288,3 +288,5 @@ if (layer_exists("Instances")) shoot_layer = "Instances";
 
 last_sprite = sprite_index;
 sprite_timer = 0;
+
+

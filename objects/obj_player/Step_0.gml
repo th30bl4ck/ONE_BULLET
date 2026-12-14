@@ -18,29 +18,7 @@ if (!variable_instance_exists(id, "has_creep_bullet_item")) has_creep_bullet_ite
 if (!variable_global_exists("liquid_lead")) global.liquid_lead = false;
 
 if (global.note_open) exit;
-// ==========================
-// BANDAGE GUY DIOLOUGE
-//===========================
-if (keyboard_check_pressed(ord("E")))
-{
-    var npc = instance_nearest(x, y, obj_bandage_man_kyle);
 
-    if (npc != noone)
-    {
-        if (point_distance(x, y, npc.x, npc.y) < 48)
-        {
-            var d = instance_find(obj_dialouge_controller, 0);
-
-            if (d != noone)
-            {
-                d.dialogue_lines = npc.dialogue;
-                d.line_index = 0;
-                d.text_pos = 0;
-                d.active = true;
-            }
-        }
-    }
-}
 
 
 // =========================
@@ -369,19 +347,53 @@ if (combo_count >= 10) {
 player_health_update_visuals();
 
 
-//=======================
-//NPC/shopkeeper
-//=======================
-if (keyboard_check_pressed(ord("E"))) {
-    var npc = instance_nearest(x, y, obj_shopkeeper);
+// ==========================
+// NPC DIALOGUE INTERACTION
+// ==========================
 
-    if (npc != noone && point_distance(x, y, npc.x, npc.y) < 48) {
+if (keyboard_check_pressed(ord("E")))
+{
+    var shop = instance_nearest(x, y, obj_shopkeeper);
+    var kyle = instance_nearest(x, y, obj_bandage_man_kyle);
+
+    var chosen_npc = noone;
+    var closest_distance = 48;
+
+    // Check distance to shopkeeper
+    if (shop != noone)
+    {
+        var shop_distance = point_distance(x, y, shop.x, shop.y);
+
+        if (shop_distance < closest_distance)
+        {
+            closest_distance = shop_distance;
+            chosen_npc = shop;
+        }
+    }
+
+    // Check distance to Kyle
+    if (kyle != noone)
+    {
+        var kyle_distance = point_distance(x, y, kyle.x, kyle.y);
+
+        if (kyle_distance < closest_distance)
+        {
+            closest_distance = kyle_distance;
+            chosen_npc = kyle;
+        }
+    }
+
+    // Start the chosen NPC's dialogue
+    if (chosen_npc != noone)
+    {
         var d = instance_find(obj_dialouge_controller, 0);
 
-        if (d != noone) {
-            d.dialogue_lines = npc.dialogue;
+        if (d != noone)
+        {
+            d.dialogue_lines = chosen_npc.dialogue;
             d.line_index = 0;
-			d.text_pos = 0;
+            d.text_pos = 0;
+            d.portrait = chosen_npc.portrait;
             d.active = true;
         }
     }
