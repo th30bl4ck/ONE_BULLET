@@ -1,7 +1,7 @@
 life_max = room_speed * 3;
 life = life_max;
 
-radius = 100;
+radius = 70;
 
 damage = 5;
 slow_amount = 0.2;
