@@ -22,7 +22,6 @@ image_yscale = 1.3;
 
 event_inherited();
 
-
 hp = 20;
 
 path = path_add();
