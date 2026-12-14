@@ -288,5 +288,7 @@ if (layer_exists("Instances")) shoot_layer = "Instances";
 
 last_sprite = sprite_index;
 sprite_timer = 0;
-
-
+// Visual movement sway: phase follows distance traveled, not elapsed time.
+move_bounce_phase = 0;
+move_bounce_dir = 0;
+move_bounce_active = false;
