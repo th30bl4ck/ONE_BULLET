@@ -4,6 +4,8 @@ if (!variable_instance_exists(id, "input_locked")) input_locked = false;
 if (!variable_instance_exists(id, "invuln")) invuln = 0;
 
 if (!variable_instance_exists(id, "hit_flash_timer")) hit_flash_timer = 0;
+if (!variable_instance_exists(id, "move_bounce_active")) move_bounce_active = false;
+move_bounce_active = false;
 
 if (!variable_instance_exists(id, "is_dashing")) is_dashing = false;
 if (!variable_instance_exists(id, "dash_timer")) dash_timer = 0;
@@ -249,6 +251,9 @@ function player_try_unstuck_from_wall() {
 // =========================
 player_try_unstuck_from_wall();
 
+var move_start_x = x;
+var move_start_y = y;
+
 if (move_x != 0) {
     var next_x = x + move_x;
 
@@ -277,6 +282,14 @@ if (move_y != 0) {
         is_dashing = false;
         dash_timer = 0;
     }
+}
+
+
+var traveled = point_distance(move_start_x, move_start_y, x, y);
+move_bounce_active = traveled > 0.01;
+if (traveled > 0.01) {
+    move_bounce_dir = point_direction(move_start_x, move_start_y, x, y);
+    move_bounce_phase += traveled * 0.06;
 }
 
 
