@@ -1,3 +1,11 @@
+if (instance_exists(obj_pause_machanic))
+{
+    if (obj_pause_machanic.game_pause)
+    {
+        exit;
+    }
+}
+
 scr_refresh_wall_tilemap();
 
 if (state == "stuck") {

@@ -26,7 +26,7 @@ if (global.sound_muted)
 }
 else
 {
-    audio_master_gain(1);
+    audio_master_gain(global.master_volume);
 }
 
 

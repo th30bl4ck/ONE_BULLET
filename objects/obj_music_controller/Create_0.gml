@@ -37,6 +37,18 @@ function play_music(_music)
     current_music = _music;
 }
 
+
+// Default audio settings
+if (!variable_global_exists("master_volume"))
+    global.master_volume = 1;
+
+if (!variable_global_exists("music_volume"))
+    global.music_volume = 1;
+
+if (!variable_global_exists("sfx_volume"))
+    global.sfx_volume = 1;
+
+
 function play_boss_death_music()
 {
     if (current_music_instance != noone)

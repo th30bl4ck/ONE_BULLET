@@ -14,11 +14,12 @@ start_y = y;
 max_distance = 300;
 
 scr_refresh_wall_tilemap();
-audio_play_sound(snd_fire_bullet,1, false);
+var sound_instance = audio_play_sound(snd_fire_bullet, 1, false);
+audio_sound_gain(sound_instance, global.sfx_volume, 0);
 has_liquid_lead = false;
 liquid_lead_pool = noone;
 
-global.bullet_damage = 10;
+global.bullet_damage = 100;
 
 has_liquid_lead = false;
 liquid_trail_timer = 0;

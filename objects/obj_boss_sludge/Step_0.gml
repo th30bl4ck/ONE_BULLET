@@ -1,3 +1,5 @@
+
+
 if (variable_global_exists("levelup_active") && global.levelup_active) exit;
 if (variable_global_exists("note_open") && global.note_open) exit;
 

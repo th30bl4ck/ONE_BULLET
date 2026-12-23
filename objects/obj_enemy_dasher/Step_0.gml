@@ -1,3 +1,5 @@
+
+
 if (global.note_open || global.levelup_active) exit;
 if (!instance_exists(obj_player)) exit;
     
