@@ -249,6 +249,7 @@
     {"id":{"name":"scr_assign_room_assets","path":"scripts/scr_assign_room_assets/scr_assign_room_assets.yy",},},
     {"id":{"name":"scr_bullet_fx_emit","path":"scripts/scr_bullet_fx_emit/scr_bullet_fx_emit.yy",},},
     {"id":{"name":"scr_coins_spawn","path":"scripts/scr_coins_spawn/scr_coins_spawn.yy",},},
+    {"id":{"name":"scr_combo_kill_feedback","path":"scripts/scr_combo_kill_feedback/scr_combo_kill_feedback.yy",},},
     {"id":{"name":"scr_csv_to_grid","path":"scripts/scr_csv_to_grid/scr_csv_to_grid.yy",},},
     {"id":{"name":"scr_generate_layout","path":"scripts/scr_generate_layout/scr_generate_layout.yy",},},
     {"id":{"name":"scr_get_combo_xp_multiplier","path":"scripts/scr_get_combo_xp_multiplier/scr_get_combo_xp_multiplier.yy",},},

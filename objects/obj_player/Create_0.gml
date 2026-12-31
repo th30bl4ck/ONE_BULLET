@@ -249,6 +249,15 @@ combo_count = 0;
 combo_heat = 0;
 combo_timer_max = room_speed; 
 combo_timer = 0;
+combo_ui_pop = 0;
+combo_ui_flash = 0;
+combo_ui_end = 0;
+combo_ui_bar = 0;
+combo_ui_bar_flash = 0;
+combo_ui_milestone = 0;
+combo_ui_milestone_age = 0;
+combo_ui_milestone_power = 0;
+combo_ui_last_count = 0;
 
 // =====================
 // PLAYER STATE DEFAULTS

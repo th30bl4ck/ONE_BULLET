@@ -10,6 +10,7 @@ with (obj_player) {
 
     // Heat scales with combo
     combo_heat = clamp(combo_count / 10, 0, 1);
+        scr_combo_kill_feedback(id);
 }
 
 if (variable_global_exists("room_enemy_kills")) {

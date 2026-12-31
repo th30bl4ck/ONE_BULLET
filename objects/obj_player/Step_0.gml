@@ -397,6 +397,17 @@ if (combo_timer > 0) combo_timer--;
 else if (combo_count > 0) {
     combo_count = 0;
     combo_heat = 0;
+    combo_ui_end = 1;
+}
+
+combo_ui_pop = max(0, combo_ui_pop - 0.14);
+combo_ui_flash = max(0, combo_ui_flash - 0.09);
+combo_ui_bar = max(0, combo_ui_bar - 0.12);
+combo_ui_bar_flash = max(0, combo_ui_bar_flash - 0.16);
+combo_ui_end = max(0, combo_ui_end - 0.08);
+if (combo_ui_milestone > 0) {
+    combo_ui_milestone_age++;
+    if (combo_ui_milestone_age > room_speed * 0.8) combo_ui_milestone = 0;
 }
 
 if (combo_count == 5 || combo_count == 10) {
