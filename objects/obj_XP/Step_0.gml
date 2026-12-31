@@ -22,3 +22,4 @@ if (dist < attract_range)
     y += lengthdir_y(attract_speed, dir);
 }
 
+if (combo_bonus) combo_bonus_phase += 12;

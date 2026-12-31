@@ -1,0 +1,1 @@
+life = 8; life_max = 8; ring_radius = 3; ring_colour = c_aqua;

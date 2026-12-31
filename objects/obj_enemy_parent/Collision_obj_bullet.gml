@@ -5,8 +5,8 @@ var bullet_moving = other.state == "fired" || other.state == "recall";
 
 if (bullet_moving)
 {
-    // One impact burst per actual enemy collision, including piercing hits.
     var hit_dir = other.direction;
+    flash_red = 6;
     scr_bullet_fx_emit(other.x, other.y, 7, hit_dir + 180, 150, 2.3, 11, c_orange, other.layer);
     scr_bullet_fx_emit(other.x, other.y, 2, hit_dir + 180, 55, 3.1, 9, c_white, other.layer);
     hp -= global.bullet_damage;
@@ -33,5 +33,3 @@ if (bullet_moving)
         instance_destroy();
     }
 }
-
-flash_red = 6;

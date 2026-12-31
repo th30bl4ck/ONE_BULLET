@@ -51,9 +51,9 @@ if (state == "fired") {
 
     if (state == "fired") {
         if (scr_wall_overlaps_rect(bbox_left, bbox_top, bbox_right, bbox_bottom)) {
+            with (obj_bullet_fx) instance_destroy();
             if (!place_meeting(x, y, obj_wall)) {
-                scr_bullet_fx_emit(x, y, 9, direction + 180, 150, 2.8, 12, c_orange, layer);
-                scr_bullet_fx_emit(x, y, 3, direction + 180, 45, 3.4, 9, c_yellow, layer);
+                scr_bullet_fx_emit(x, y, 6, direction + 180, 150, 2.4, 5, c_yellow, layer);
             }
             speed = 0;
             hspeed = 0;
@@ -101,8 +101,8 @@ if ((state == "fired" || state == "recall") && speed > 0) {
     while (fx_trail_timer <= 0) {
         var trail_colour = choose(c_white, c_yellow, c_orange);
         var trail_speed = state == "recall" ? 1.8 : 1.25;
-        scr_bullet_fx_emit(x - lengthdir_x(3, direction), y - lengthdir_y(3, direction), 1, direction + 180, 14, trail_speed, 10, trail_colour, layer);
-        if (state == "recall" && irandom(3) == 0) scr_bullet_fx_emit(x, y, 1, direction + 180, 30, 0.8, 15, c_aqua, layer);
+        scr_bullet_fx_emit(x - lengthdir_x(3, direction), y - lengthdir_y(3, direction), 1, direction + 180, 14, trail_speed, 10, trail_colour, layer, true);
+        if (state == "recall" && irandom(3) == 0) scr_bullet_fx_emit(x, y, 1, direction + 180, 30, 0.8, 15, c_aqua, layer, true);
         fx_trail_timer += 3.2;
     }
 } else {

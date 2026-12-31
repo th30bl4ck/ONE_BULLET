@@ -1,0 +1,1 @@
+life--; ring_radius += 2.1; if (life <= 0) instance_destroy();
