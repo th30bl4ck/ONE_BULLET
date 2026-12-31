@@ -1,13 +1,14 @@
 if (!variable_global_exists("alexs_arsanal")) global.alexs_arsanal = false;
 if (!variable_global_exists("bullet_pierce")) global.bullet_pierce = false;
 
-var bullet_pierces = global.bullet_pierce;
 var bullet_moving = other.state == "fired" || other.state == "recall";
 
 if (bullet_moving)
 {
-    var enemy_will_die = hp <= global.bullet_damage;
-
+    // One impact burst per actual enemy collision, including piercing hits.
+    var hit_dir = other.direction;
+    scr_bullet_fx_emit(other.x, other.y, 7, hit_dir + 180, 150, 2.3, 11, c_orange, other.layer);
+    scr_bullet_fx_emit(other.x, other.y, 2, hit_dir + 180, 55, 3.1, 9, c_white, other.layer);
     hp -= global.bullet_damage;
 
     if (global.alexs_arsanal)
@@ -15,17 +16,7 @@ if (bullet_moving)
         instance_create_layer(other.x, other.y, other.layer, obj_explosion);
     }
 
-    if (bullet_pierces)
-    {
-        if (!enemy_will_die)
-        {
-            other.speed = 0;
-            other.hspeed = 0;
-            other.vspeed = 0;
-            other.state = "stopped";
-        }
-    }
-    else
+    if (!global.bullet_pierce)
     {
         with (obj_player)
         {

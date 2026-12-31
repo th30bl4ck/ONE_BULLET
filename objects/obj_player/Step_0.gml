@@ -323,6 +323,10 @@ if (can_shoot && bullet_pickup_shoot_timer <= 0 && (mouse_check_button_pressed(m
     var bx = x + lengthdir_x(12, dir);
     var by = y + lengthdir_y(12, dir);
 
+    // Brief barrel flash and a tight radioactive muzzle burst.
+    scr_bullet_fx_emit(bx, by, 7, dir, 32, 2.4, 9, c_yellow, layer);
+    scr_bullet_fx_emit(bx, by, 2, dir, 12, 1.1, 12, c_white, layer);
+
     bullet_id = instance_create_layer(bx, by, shoot_layer, obj_bullet);
     bullet_id.direction = dir;
     bullet_id.speed = global.player_bullet_speed;

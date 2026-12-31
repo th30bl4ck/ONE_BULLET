@@ -1,4 +1,6 @@
 
+if (state == "dying") exit;
+
 if (!variable_global_exists("player_health")) exit;
 if (!is_struct(global.player_health)) exit;
 
