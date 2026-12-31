@@ -1,3 +1,11 @@
+if (instance_exists(obj_pause_machanic))
+{
+    if (obj_pause_machanic.game_pause)
+    {
+        exit;
+    }
+}
+
 if (!variable_instance_exists(id, "state")) state = "alive";
 if (!variable_instance_exists(id, "input_locked")) input_locked = false;
 

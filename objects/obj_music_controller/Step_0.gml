@@ -26,7 +26,7 @@ if (global.sound_muted)
 }
 else
 {
-    audio_master_gain(1);
+    audio_master_gain(global.master_volume);
 }
 
 
@@ -108,11 +108,9 @@ if (neutral_fade_in)
         1
     );
 
-    audio_sound_gain(
-        current_music_instance,
-        fade_progress,
-        0
-    );
+   audio_sound_gain(
+    current_music_instance,
+fade_progress)
 
     if (fade_progress >= 1)
     {

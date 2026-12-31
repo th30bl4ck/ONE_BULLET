@@ -4,7 +4,8 @@ if (instance_exists(obj_player))
 
     if (dist < 300)
     {
-        var snd = audio_play_sound(snd_enemy_grunt, 0, false);
+        var snd = snd = audio_play_sound(snd_enemy_grunt, 1, false);
+audio_sound_gain(snd, global.sfx_volume, 0);
 
         // Convert distance to volume
         var vol = 1 - (dist / 300);
