@@ -18,7 +18,7 @@ if (dash_cd_timer > 0) {
     draw_rectangle_colour(x-16, y-24, x-16 + w*pct, y-20, c_white, c_white, c_white, c_white, false);
 }
 
-if (combo_count > 1) {
+if (state != "dying" && combo_count > 1) {
 
     var bar_w = 24;
     var bar_h = 4;
