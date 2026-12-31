@@ -9,6 +9,8 @@ var draw_y = y + lengthdir_y(bounce_amount, move_bounce_dir + 90);
 if (should_flash) {
     // Tint the sprite red and lower alpha to make the hit state obvious
     draw_sprite_ext(sprite_index, image_index, draw_x, draw_y, image_xscale, image_yscale, image_angle, c_red, 0.5);
+} else if (dash_flash_timer > 0) {
+    draw_sprite_ext(sprite_index, image_index, draw_x, draw_y, image_xscale, image_yscale, image_angle, c_white, 0.88);
 } else {
     draw_sprite_ext(sprite_index, image_index, draw_x, draw_y, image_xscale, image_yscale, image_angle, image_blend, image_alpha);
 }

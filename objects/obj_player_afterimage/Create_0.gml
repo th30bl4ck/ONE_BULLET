@@ -1,0 +1,1 @@
+life = 9; life_max = 9; ghost_colour = c_aqua;

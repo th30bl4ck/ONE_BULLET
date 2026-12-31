@@ -198,6 +198,14 @@ if (keyboard_check_pressed(vk_shift) && dash_cd_timer <= 0 && !is_dashing) {
     is_dashing = true;
     dash_timer = dash_time;
     dash_cd_timer = dash_cooldown;
+    dash_fx_was_dashing = true;
+    dash_trail_timer = 0;
+    dash_flash_timer = 3;
+    var dash_ring = instance_create_layer(x, y, layer, obj_dash_ring);
+    dash_ring.depth = depth + 2;
+    dash_ring.ring_colour = c_aqua;
+    scr_bullet_fx_emit(x, y, 8, dash_dir + 180, 180, 2.1, 9, c_aqua, layer);
+    scr_bullet_fx_emit(x, y, 3, dash_dir + 180, 180, 3.0, 7, c_white, layer);
 }
 
 if (is_dashing) {
@@ -291,6 +299,44 @@ if (traveled > 0.01) {
     move_bounce_dir = point_direction(move_start_x, move_start_y, x, y);
     move_bounce_phase += traveled * 0.06;
 }
+
+if (is_dashing) {
+    dash_trail_timer++;
+    if (dash_trail_timer >= 2) {
+        dash_trail_timer = 0;
+        var trail_count = instance_number(obj_player_afterimage);
+        if (trail_count < 10) {
+            var ghost = instance_create_layer(x, y, layer, obj_player_afterimage);
+            ghost.sprite_index = sprite_index;
+            ghost.image_index = image_index;
+            ghost.image_xscale = image_xscale;
+            ghost.image_yscale = image_yscale;
+            ghost.image_angle = image_angle;
+            ghost.depth = depth + 1;
+        }
+        scr_bullet_fx_emit(x - lengthdir_x(5, dash_dir), y - lengthdir_y(5, dash_dir), 1, dash_dir + 180, 24, 1.3, 7, c_aqua, layer, true);
+    }
+}
+
+if (dash_fx_was_dashing && !is_dashing) {
+    var end_ring = instance_create_layer(x, y, layer, obj_dash_ring);
+    end_ring.depth = depth + 2;
+    end_ring.ring_colour = c_yellow;
+    scr_bullet_fx_emit(x, y, 6, dash_dir + 180, 180, 1.8, 10, c_yellow, layer);
+    scr_bullet_fx_emit(x, y, 2, dash_dir + 180, 180, 2.7, 8, c_white, layer);
+    dash_fx_was_dashing = false;
+}
+
+if (dash_flash_timer > 0) dash_flash_timer--;
+if (traveled > 0.01 && !is_dashing) {
+    walk_dust_timer++;
+    if (walk_dust_timer >= 8) {
+        walk_dust_timer = 0;
+        var dust_x = x - lengthdir_x(4, move_bounce_dir);
+        var dust_y = y - lengthdir_y(4, move_bounce_dir);
+        scr_bullet_fx_emit(dust_x, dust_y, 1, move_bounce_dir + 180, 32, 0.65, 5, make_color_rgb(120, 135, 105), layer, true);
+    }
+} else if (!is_dashing) walk_dust_timer = 0;
 
 
 // =========================
