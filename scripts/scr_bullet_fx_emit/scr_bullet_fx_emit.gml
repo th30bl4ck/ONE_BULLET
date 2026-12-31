@@ -1,4 +1,4 @@
-function scr_bullet_fx_emit(_x, _y, _count, _dir, _spread, _speed, _life, _colour, _layer) {
+function scr_bullet_fx_emit(_x, _y, _count, _dir, _spread, _speed, _life, _colour, _layer, _is_trail = false) {
     _count = min(_count, 12);
     for (var i = 0; i < _count; i++) {
         var p = instance_create_layer(_x + random_range(-1, 1), _y + random_range(-1, 1), _layer, obj_bullet_fx);
@@ -8,5 +8,6 @@ function scr_bullet_fx_emit(_x, _y, _count, _dir, _spread, _speed, _life, _colou
         p.life = p.life_max;
         p.fx_colour = _colour;
         p.fx_radius = choose(1, 1, 2);
+        p.is_trail = _is_trail;
     }
 }
