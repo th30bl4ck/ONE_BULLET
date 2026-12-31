@@ -3,6 +3,7 @@
     {"name":"door_objects","order":1,"path":"folders/Objects/random_rooms_objects/door_objects.yy",},
     {"name":"spawn_point_objects","order":2,"path":"folders/Objects/random_rooms_objects/spawn_point_objects.yy",},
     {"name":"area_2","order":1,"path":"folders/Sprites/Items_sprites/area_2.yy",},
+    {"name":"pause_sprites","order":1,"path":"folders/Sprites/pause_sprites.yy",},
   ],
   "ResourceOrderSettings":[
     {"name":"obj_boss_music_trigger","order":1,"path":"objects/obj_boss_music_trigger/obj_boss_music_trigger.yy",},
@@ -35,6 +36,10 @@
     {"name":"spr_lantern","order":8,"path":"sprites/spr_lantern/spr_lantern.yy",},
     {"name":"spr_mouse","order":2,"path":"sprites/spr_mouse/spr_mouse.yy",},
     {"name":"spr_owl","order":1,"path":"sprites/spr_owl/spr_owl.yy",},
+    {"name":"spr_pause_quit","order":3,"path":"sprites/spr_pause_quit/spr_pause_quit.yy",},
+    {"name":"spr_pause_resume","order":1,"path":"sprites/spr_pause_resume/spr_pause_resume.yy",},
+    {"name":"spr_pause_save_button","order":4,"path":"sprites/spr_pause_save_button/spr_pause_save_button.yy",},
+    {"name":"spr_pause_settings","order":2,"path":"sprites/spr_pause_settings/spr_pause_settings.yy",},
     {"name":"spr_pole","order":10,"path":"sprites/spr_pole/spr_pole.yy",},
     {"name":"spr_road_block","order":11,"path":"sprites/spr_road_block/spr_road_block.yy",},
     {"name":"spr_shock_and_awe","order":3,"path":"sprites/spr_shock_and_awe/spr_shock_and_awe.yy",},

@@ -14,7 +14,7 @@ start_y = y;
 max_distance = 300;
 
 scr_refresh_wall_tilemap();
-audio_play_sound(snd_fire_bullet,1, false);
+audio_play_sound(snd_fire_bullet, 1, false, global.sfx_volume);
 has_liquid_lead = false;
 liquid_lead_pool = noone;
 

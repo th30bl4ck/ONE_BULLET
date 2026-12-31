@@ -1,222 +1,287 @@
-if (!game_pause) exit;
-
-// ===============================
-// TOP LEFT COINS
-// ===============================
-draw_set_halign(fa_left);
-draw_set_valign(fa_top);
-draw_set_color(c_white);
-
-draw_text(16, 16, "Coins: " + string(global.coins));
 
 
-// ===============================
-// TOP PAUSED TEXT
-// ===============================
-var gui_w = display_get_gui_width();
-var gui_h = display_get_gui_height();
 
-draw_set_halign(fa_center);
-draw_set_valign(fa_middle);
-draw_set_color(c_white);
-draw_text(gui_w * 0.5, 42, "Game Paused");
-
-
-// ===============================
-// CENTER VISITED MAP
-// ===============================
-if (variable_global_exists("layout") && is_array(global.layout))
+// ONLY DRAW THE PAUSE MENU WHEN PAUSED
+if (game_pause)
 {
-    var rows = array_length(global.layout);
-    if (rows > 0)
-    {
-        var cols = array_length(global.layout[0]);
-        var cell = 42;
-        var gap = 8;
-        var map_w = cols * cell + (cols - 1) * gap;
-        var map_h = rows * cell + (rows - 1) * gap;
-        var map_x = gui_w * 0.5 - map_w * 0.5;
-        var map_y = gui_h * 0.5 - map_h * 0.5;
+    var gui_w = display_get_gui_width();
+    var gui_h = display_get_gui_height();
 
-        draw_set_halign(fa_center);
-        draw_set_valign(fa_middle);
-        draw_set_color(c_white);
-        draw_text(gui_w * 0.5, map_y - 28, "Map");
+    var cx = gui_w / 2;
+    var cy = gui_h / 2;
 
-        for (var yy = 0; yy < rows; yy++)
-        {
-            for (var xx = 0; xx < cols; xx++)
-            {
-                var room_cell = global.layout[yy][xx];
-                if (!is_struct(room_cell)) continue;
 
-                var seen = variable_struct_exists(room_cell, "visited") && room_cell.visited;
-                if (!seen) continue;
+    // DARKEN THE GAME
+    draw_set_alpha(0.75);
+    draw_set_color(c_black);
+    draw_rectangle(0, 0, gui_w, gui_h, false);
 
-                var x1 = map_x + xx * (cell + gap);
-                var y1 = map_y + yy * (cell + gap);
-                var x2 = x1 + cell;
-                var y2 = y1 + cell;
-                var cx = x1 + cell * 0.5;
-                var cy = y1 + cell * 0.5;
-
-                var current = (xx == global.map_x && yy == global.map_y);
-                var fill_col = current ? make_color_rgb(235, 190, 80) : make_color_rgb(70, 95, 95);
-                var edge_col = current ? c_white : make_color_rgb(150, 180, 175);
-
-                draw_set_alpha(0.86);
-                draw_set_color(fill_col);
-                draw_rectangle(x1, y1, x2, y2, false);
-
-                draw_set_alpha(1);
-                draw_set_color(edge_col);
-                draw_rectangle(x1, y1, x2, y2, true);
-
-                draw_set_color(make_color_rgb(180, 205, 195));
-                draw_set_alpha(0.75);
-
-                if ((room_cell.doors & global.DOOR_N) != 0 && yy > 0)
-                {
-                    var north = global.layout[yy - 1][xx];
-                    if (is_struct(north) && variable_struct_exists(north, "visited") && north.visited)
-                        draw_line_width(cx, y1, cx, y1 - gap, 4);
-                }
-
-                if ((room_cell.doors & global.DOOR_E) != 0 && xx < cols - 1)
-                {
-                    var east = global.layout[yy][xx + 1];
-                    if (is_struct(east) && variable_struct_exists(east, "visited") && east.visited)
-                        draw_line_width(x2, cy, x2 + gap, cy, 4);
-                }
-
-                if ((room_cell.doors & global.DOOR_S) != 0 && yy < rows - 1)
-                {
-                    var south = global.layout[yy + 1][xx];
-                    if (is_struct(south) && variable_struct_exists(south, "visited") && south.visited)
-                        draw_line_width(cx, y2, cx, y2 + gap, 4);
-                }
-
-                if ((room_cell.doors & global.DOOR_W) != 0 && xx > 0)
-                {
-                    var west = global.layout[yy][xx - 1];
-                    if (is_struct(west) && variable_struct_exists(west, "visited") && west.visited)
-                        draw_line_width(x1, cy, x1 - gap, cy, 4);
-                }
-
-                draw_set_alpha(1);
-            }
-        }
-    }
-}
-//===============================
-// MUTE STUFF
-//===============================
-draw_set_halign(fa_center);
-draw_set_valign(fa_middle);
-
-var text = "Press M to Mute";
-
-if (global.sound_muted)
-{
-    text = "Press M to Unmute";
-}
-
-draw_text(display_get_gui_width() * 0.5,
-          display_get_gui_height() - 40,
-          text);
-
-// ===============================
-// BOTTOM LEFT UPGRADES LIST 
-// ===============================
-if (variable_global_exists("upgrade_counts") && global.upgrade_counts != noone)
-{
-    var upgrades = [
-        "Rollershoes",
-        "Medkit",
-        "Stim",
-        "Sticky Finger",
-        "Big Boy Boots",
-        "Magnet Core",
-        "Trigger Finger",
-        "Long Barrel",
-        "Gunpowder"
-    ];
-
-    var base_x = 50;
-    var bottom_y = display_get_gui_height() - 32;
-
-    var pad = 4;          
-    var icon_gap = 8;     
-    var icon_size_fallback = 16;
-
-   
-    var cursor_y = bottom_y;
-
-    draw_set_halign(fa_left);
+    draw_set_alpha(1);
     draw_set_color(c_white);
 
-    var header = "Upgrades:";
-    var header_h = string_height(header);
 
-    var header_top = cursor_y - header_h;
-    draw_set_valign(fa_top);
-    draw_text(base_x, header_top, header);
+   // PAUSE BACKGROUND
+draw_sprite_ext(
+    spr_pause_background,
+    0,
+    cx,
+    cy+90,
+   10,
+    10,
+    0,
+    c_white,
+    1
+);
 
-    cursor_y = header_top - pad;
 
-    for (var i = 0; i < array_length(upgrades); i++)
+    // MAIN MENU BUTTONS
+    if (pause_page == "main")
     {
-        var upgrade_name = upgrades[i];
+        // RESUME
+        draw_sprite_ext(
+            spr_pause_resume,
+            0,
+            cx,
+            cy - 130,
+            4,
+            4,
+            0,
+            c_white,
+            1
+        );
 
-        if (!ds_map_exists(global.upgrade_counts, upgrade_name))
-            continue;
+        // SETTINGS
+        draw_sprite_ext(
+            spr_pause_settings,
+            0,
+            cx,
+            cy,
+            4,
+            4,
+            0,
+            c_white,
+            1
+        );
 
-        var count = global.upgrade_counts[? upgrade_name];
-        if (count <= 0)
-            continue;
-
-        var label = upgrade_name;
-        if (count > 1) label += " x" + string(count);
-
-        var text_h = string_height(label);
-
-        var icon = noone;
-        var icon_h = icon_size_fallback;
-
-        if (variable_global_exists("upgrade_icons") && global.upgrade_icons != noone)
-        {
-            if (ds_map_exists(global.upgrade_icons, upgrade_name))
-            {
-                icon = global.upgrade_icons[? upgrade_name];
-                if (icon != noone && !is_undefined(icon))
-                {
-                    icon_h = sprite_get_height(icon);
-                }
-            }
-        }
-
-        var row_h = max(text_h, icon_h) + pad;
-
-        var row_top = cursor_y - row_h;
-
-        var icon_y = row_top + (row_h - icon_h) * 0.5;
-        var text_y = row_top + (row_h - text_h) * 0.5;
-
-        var icon_x = base_x;
-        var text_x = base_x + icon_size_fallback + icon_gap;
-
-        if (icon != noone)
-        {
-            draw_sprite(icon, 0, icon_x, icon_y);
-        }
-        
-        draw_set_valign(fa_top);
-        draw_text(text_x, text_y, label);
-
-        cursor_y = row_top;
+        // QUIT
+        draw_sprite_ext(
+            spr_pause_quit,
+            0,
+            cx,
+            cy + 130,
+            4,
+            4,
+            0,
+            c_white,
+            1
+        );
     }
+
+
+    // SETTINGS PAGE
+    if (pause_page == "settings")
+    {
+        draw_set_color(c_white);
+        draw_set_halign(fa_center);
+        draw_set_valign(fa_middle);
+
+        draw_text(cx, cy - 200, "SETTINGS");
+
+
+        // MASTER VOLUME
+        draw_text(cx, cy - 170, "MASTER VOLUME");
+
+        var master_col;
+
+        if (master_volume >= 0.66)
+        {
+            master_col = merge_color(
+                make_color_rgb(40, 220, 90),
+                make_color_rgb(255, 140, 0),
+                (1 - master_volume) / 0.34
+            );
+        }
+        else if (master_volume >= 0.33)
+        {
+            master_col = merge_color(
+                make_color_rgb(255, 140, 0),
+                c_red,
+                (0.66 - master_volume) / 0.33
+            );
+        }
+        else
+        {
+            master_col = merge_color(
+                c_red,
+                c_black,
+                (0.33 - master_volume) / 0.33
+            );
+        }
+
+        draw_set_color(c_gray);
+        draw_roundrect(cx - 200, cy - 140, cx + 200, cy - 130, false);
+
+        draw_set_color(master_col);
+        draw_roundrect(
+            cx - 200,
+            cy - 140,
+            cx - 200 + master_volume * 400,
+            cy - 130,
+            false
+        );
+
+        draw_set_color(make_color_rgb(255, 140, 0));
+        draw_circle(cx - 200 + master_volume * 400, cy - 135, 9, false);
+
+
+        // MUSIC VOLUME
+        draw_set_color(c_white);
+        draw_text(cx, cy - 80, "MUSIC VOLUME");
+
+        var music_col;
+
+        if (music_volume >= 0.66)
+        {
+            music_col = merge_color(
+                make_color_rgb(40, 220, 90),
+                make_color_rgb(255, 140, 0),
+                (1 - music_volume) / 0.34
+            );
+        }
+        else if (music_volume >= 0.33)
+        {
+            music_col = merge_color(
+                make_color_rgb(255, 140, 0),
+                c_red,
+                (0.66 - music_volume) / 0.33
+            );
+        }
+        else
+        {
+            music_col = merge_color(
+                c_red,
+                c_black,
+                (0.33 - music_volume) / 0.33
+            );
+        }
+
+        draw_set_color(c_gray);
+        draw_roundrect(cx - 200, cy - 50, cx + 200, cy - 40, false);
+
+        draw_set_color(music_col);
+        draw_roundrect(
+            cx - 200,
+            cy - 50,
+            cx - 200 + music_volume * 400,
+            cy - 40,
+            false
+        );
+
+        draw_set_color(make_color_rgb(255, 140, 0));
+        draw_circle(cx - 200 + music_volume * 400, cy - 45, 9, false);
+
+
+        // SFX VOLUME
+        draw_set_color(c_white);
+        draw_text(cx, cy + 10, "SFX VOLUME");
+
+        var sfx_col;
+
+        if (sfx_volume >= 0.66)
+        {
+            sfx_col = merge_color(
+                make_color_rgb(40, 220, 90),
+                make_color_rgb(255, 140, 0),
+                (1 - sfx_volume) / 0.34
+            );
+        }
+        else if (sfx_volume >= 0.33)
+        {
+            sfx_col = merge_color(
+                make_color_rgb(255, 140, 0),
+                c_red,
+                (0.66 - sfx_volume) / 0.33
+            );
+        }
+        else
+        {
+            sfx_col = merge_color(
+                c_red,
+                c_black,
+                (0.33 - sfx_volume) / 0.33
+            );
+        }
+
+        draw_set_color(c_gray);
+        draw_roundrect(cx - 200, cy + 40, cx + 200, cy + 50, false);
+
+        draw_set_color(sfx_col);
+        draw_roundrect(
+            cx - 200,
+            cy + 40,
+            cx - 200 + sfx_volume * 400,
+            cy + 50,
+            false
+        );
+
+        draw_set_color(make_color_rgb(255, 140, 0));
+        draw_circle(cx - 200 + sfx_volume * 400, cy + 45, 9, false);
+
+
+        // SAVE BUTTON
+// SAVE BUTTON SPRITE
+draw_sprite_ext(
+    spr_pause_save_button,
+    0,
+    cx,
+    cy + 130,
+    4,
+    4,
+    0,
+    c_white,
+    1
+);
+
+// SAVE CHANGES TEXT
+draw_set_color(make_color_rgb(0, 80, 35));
+draw_set_halign(fa_center);
+draw_set_valign(fa_middle);
+draw_text_transformed(cx, cy + 130, "SAVE CHANGES", 0.65, 0.65, 0);
+
+
+
+        // UNSAVED CHANGES WARNING
+        if (!settings_saved)
+        {
+            draw_set_color(c_yellow);
+            draw_text(cx, cy + 190, "UNSAVED CHANGES");
+        }
+
+
+        // EXIT WARNING
+        if (exit_warning)
+        {
+            draw_set_color(c_black);
+            draw_rectangle(
+                cx - 190,
+                cy - 20,
+                cx + 190,
+                cy + 120,
+                false
+            );
+
+            draw_set_color(c_white);
+            draw_text(cx, cy, "DISCARD UNSAVED CHANGES?");
+
+            draw_text(cx - 80, cy + 70, "DISCARD");
+            draw_text(cx + 80, cy + 70, "KEEP EDITING");
+        }
+    }
+
+
+    // RESET DRAW SETTINGS
+    draw_set_color(c_white);
+    draw_set_alpha(1);
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
 }
-
-
-draw_set_alpha(1);
-draw_set_color(c_white);
