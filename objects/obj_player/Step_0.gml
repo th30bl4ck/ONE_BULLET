@@ -203,8 +203,8 @@ if (keyboard_check_pressed(vk_shift) && dash_cd_timer <= 0 && !is_dashing) {
     dash_flash_timer = 3;
     var dash_ring = instance_create_layer(x, y, layer, obj_dash_ring);
     dash_ring.depth = depth + 2;
-    dash_ring.ring_colour = c_aqua;
-    scr_bullet_fx_emit(x, y, 8, dash_dir + 180, 180, 2.1, 9, c_aqua, layer);
+    dash_ring.ring_colour = c_white;
+    scr_bullet_fx_emit(x, y, 8, dash_dir + 180, 180, 2.1, 9, c_white, layer);
     scr_bullet_fx_emit(x, y, 3, dash_dir + 180, 180, 3.0, 7, c_white, layer);
 }
 
@@ -314,7 +314,7 @@ if (is_dashing) {
             ghost.image_angle = image_angle;
             ghost.depth = depth + 1;
         }
-        scr_bullet_fx_emit(x - lengthdir_x(5, dash_dir), y - lengthdir_y(5, dash_dir), 1, dash_dir + 180, 24, 1.3, 7, c_aqua, layer, true);
+        scr_bullet_fx_emit(x - lengthdir_x(5, dash_dir), y - lengthdir_y(5, dash_dir), 1, dash_dir + 180, 24, 1.3, 7, c_white, layer, true);
     }
 }
 
