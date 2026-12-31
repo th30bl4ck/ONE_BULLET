@@ -150,10 +150,6 @@ function scr_apply_upgrade(choice)
     
         case "Gunpowder":
             global.bullet_damage += 5;
-            with(obj_bullet)
-            {
-                damage += 5;
-            }
         break;
     }
 }
