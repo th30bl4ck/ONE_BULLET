@@ -99,7 +99,7 @@ image_angle = direction - 90;
 if ((state == "fired" || state == "recall") && speed > 0) {
     fx_trail_timer -= max(1, speed * 0.55);
     while (fx_trail_timer <= 0) {
-        var trail_colour = choose(c_white, c_yellow, c_orange);
+        var trail_colour = state == "recall" ? c_aqua : choose(c_white, c_yellow, c_orange);
         var trail_speed = state == "recall" ? 1.8 : 1.25;
         scr_bullet_fx_emit(x - lengthdir_x(3, direction), y - lengthdir_y(3, direction), 1, direction + 180, 14, trail_speed, 10, trail_colour, layer, true);
         if (state == "recall" && irandom(3) == 0) scr_bullet_fx_emit(x, y, 1, direction + 180, 30, 0.8, 15, c_aqua, layer, true);
