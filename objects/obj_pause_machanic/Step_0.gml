@@ -58,16 +58,16 @@ if (pause_page == "main")
     var settings_y = cy;
     var quit_y = cy + 130;
 
-    // USE ACTUAL SPRITE DIMENSIONS FOR HITBOXES
-    var resume_hw = sprite_get_width(spr_pause_resume);
-    var resume_hh = sprite_get_height(spr_pause_resume);
+   // BUTTON HITBOX SIZES - SCALE 4
+var resume_hw = sprite_get_width(spr_pause_resume) * 2;
+var resume_hh = sprite_get_height(spr_pause_resume) * 2;
 
-    var settings_hw = sprite_get_width(spr_pause_settings);
-    var settings_hh = sprite_get_height(spr_pause_settings);
+var settings_hw = sprite_get_width(spr_pause_settings) * 2;
+var settings_hh = sprite_get_height(spr_pause_settings) * 2;
 
-    var quit_hw = sprite_get_width(spr_pause_quit);
-    var quit_hh = sprite_get_height(spr_pause_quit);
-
+var quit_hw = sprite_get_width(spr_pause_quit) * 2;
+var quit_hh = sprite_get_height(spr_pause_quit) * 2;
+    
     // RESUME
     if (point_in_rectangle(
         mouse_x_gui, mouse_y_gui,
@@ -115,8 +115,25 @@ if (pause_page == "main")
 
             case 2:
                game_pause = false;
-               room_goto(main_menu);
-            break;
+            case 2:
+    // END GAMEPLAY SESSION
+    with (obj_player)
+    {
+        instance_destroy();
+    }
+
+    with (obj_music_controller)
+    {
+        instance_destroy();
+    }
+
+    with (obj_pause_machanic)
+    {
+        instance_destroy();
+    }
+
+    room_goto(main_menu);
+    break;
         }
     }
 }

@@ -1,7 +1,12 @@
 persistent = true;
-
+if (instance_number(obj_music_controller) > 1)
+{
+    instance_destroy();
+    exit;
+}
 current_music = noone;
 current_music_instance = noone;
+
 
 
 neutral_fade_in = false;
@@ -13,7 +18,10 @@ in_shop = false;
 boss_music = false;
 boss_death_music = false;
 
-global.sound_muted = false;
+if (!variable_global_exists("sound_muted"))
+{
+    global.sound_muted = false;
+};
 
 function play_music(_music)
 {
@@ -84,6 +92,10 @@ music_emitter = audio_emitter_create();
 music_bus = audio_bus_create();
 
 audio_emitter_bus(music_emitter, music_bus);
+
+music_bus.gain = variable_global_exists("music_volume")
+    ? global.music_volume
+    : 1;
 
 // Distortion effect
 boss_distortion = audio_effect_create(AudioEffectType.Bitcrusher);
