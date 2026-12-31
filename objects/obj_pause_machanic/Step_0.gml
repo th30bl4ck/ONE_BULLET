@@ -68,35 +68,59 @@ var settings_hh = sprite_get_height(spr_pause_settings) * 2;
 var quit_hw = sprite_get_width(spr_pause_quit) * 2;
 var quit_hh = sprite_get_height(spr_pause_quit) * 2;
     
-    // RESUME
-    if (point_in_rectangle(
-        mouse_x_gui, mouse_y_gui,
-        cx - resume_hw, resume_y - resume_hh,
-        cx + resume_hw, resume_y + resume_hh
-    ))
-    {
-        button_hover = 0;
-    }
+   // BUTTON HITBOXES - SCALE 4
+// Use each sprite's actual origin.
 
-    // SETTINGS
-    if (point_in_rectangle(
-        mouse_x_gui, mouse_y_gui,
-        cx - settings_hw, settings_y - settings_hh,
-        cx + settings_hw, settings_y + settings_hh
-    ))
-    {
-        button_hover = 1;
-    }
+var button_scale = 4;
 
-    // QUIT
-    if (point_in_rectangle(
-        mouse_x_gui, mouse_y_gui,
-        cx - quit_hw, quit_y - quit_hh,
-        cx + quit_hw, quit_y + quit_hh
-    ))
-    {
-        button_hover = 2;
-    }
+// RESUME BOUNDS
+var resume_left = cx - sprite_get_xoffset(spr_pause_resume) * button_scale;
+var resume_top = resume_y - sprite_get_yoffset(spr_pause_resume) * button_scale;
+var resume_right = resume_left + sprite_get_width(spr_pause_resume) * button_scale;
+var resume_bottom = resume_top + sprite_get_height(spr_pause_resume) * button_scale;
+
+// SETTINGS BOUNDS
+var settings_left = cx - sprite_get_xoffset(spr_pause_settings) * button_scale;
+var settings_top = settings_y - sprite_get_yoffset(spr_pause_settings) * button_scale;
+var settings_right = settings_left + sprite_get_width(spr_pause_settings) * button_scale;
+var settings_bottom = settings_top + sprite_get_height(spr_pause_settings) * button_scale;
+
+// QUIT BOUNDS
+var quit_left = cx - sprite_get_xoffset(spr_pause_quit) * button_scale;
+var quit_top = quit_y - sprite_get_yoffset(spr_pause_quit) * button_scale;
+var quit_right = quit_left + sprite_get_width(spr_pause_quit) * button_scale;
+var quit_bottom = quit_top + sprite_get_height(spr_pause_quit) * button_scale;
+
+
+// RESUME
+if (point_in_rectangle(
+    mouse_x_gui, mouse_y_gui,
+    resume_left, resume_top,
+    resume_right, resume_bottom
+))
+{
+    button_hover = 0;
+}
+
+// SETTINGS
+else if (point_in_rectangle(
+    mouse_x_gui, mouse_y_gui,
+    settings_left, settings_top,
+    settings_right, settings_bottom
+))
+{
+    button_hover = 1;
+}
+
+// QUIT
+else if (point_in_rectangle(
+    mouse_x_gui, mouse_y_gui,
+    quit_left, quit_top,
+    quit_right, quit_bottom
+))
+{
+    button_hover = 2;
+}
 
     // CLICK BUTTON
     if (mouse_check_button_pressed(mb_left))
@@ -113,8 +137,6 @@ var quit_hh = sprite_get_height(spr_pause_quit) * 2;
                 exit_warning = false;
                 break;
 
-            case 2:
-               game_pause = false;
             case 2:
     // END GAMEPLAY SESSION
     with (obj_player)
@@ -249,13 +271,3 @@ if (exit_warning)
         exit_warning = false;
     }
 }
-
-// HALF SIZE OF EACH DISPLAYED BUTTON
-var resume_hw = sprite_get_width(spr_pause_resume) * 2;
-var resume_hh = sprite_get_height(spr_pause_resume) * 2;
-
-var settings_hw = sprite_get_width(spr_pause_settings) * 2;
-var settings_hh = sprite_get_height(spr_pause_settings) * 2;
-
-var quit_hw = sprite_get_width(spr_pause_quit) * 2;
-var quit_hh = sprite_get_height(spr_pause_quit) * 2;

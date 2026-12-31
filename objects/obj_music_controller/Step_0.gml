@@ -110,9 +110,7 @@ if (neutral_fade_in)
 
    audio_sound_gain(
     current_music_instance,
-    fade_progress * global.music_volume,
-    0
-    );
+fade_progress)
 
     if (fade_progress >= 1)
     {
@@ -127,8 +125,7 @@ if (neutral_fade_in)
 // 1 HP MUSIC BOOST
 // ===============================
 
-
-var music_gain = global.music_volume;
+var music_gain = 1;
 
 if (variable_global_exists("player_health"))
 {
@@ -136,7 +133,7 @@ if (variable_global_exists("player_health"))
     {
         if (global.player_health.current == 1)
         {
-            music_gain *= 1.5;
+            music_gain = 1.5;
         }
     }
 }
