@@ -36,6 +36,8 @@ dist = 0;
 orbit_dist_lerp = 0.04;
 
 desired_orbit_dist = orbit_target;
+// Alarm_0 can run before the first Step event assigns this threshold.
+enter_range = desired_orbit_dist + 80;
 
 image_xscale = 1.5;   
 image_yscale = 1.3;

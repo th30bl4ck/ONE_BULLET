@@ -18,7 +18,7 @@ audio_play_sound(snd_fire_bullet, 1, false, global.sfx_volume);
 has_liquid_lead = false;
 liquid_lead_pool = noone;
 
-global.bullet_damage = 10;
+if (!variable_global_exists("bullet_damage")) global.bullet_damage = 10;
 fx_trail_timer = 0;
 fx_was_recalling = false;
 fx_glow_phase = random(360);

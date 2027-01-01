@@ -1,0 +1,1 @@
+var a = 0.62 * (life / life_max); draw_set_alpha(a); draw_set_color(ring_colour); draw_circle(x, y, ring_radius, true); draw_set_alpha(1); draw_set_color(c_white);

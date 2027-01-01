@@ -1,0 +1,1 @@
+var a = 0.34 * (life / life_max); draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, image_angle, ghost_colour, a); draw_set_alpha(1); draw_set_color(c_white);

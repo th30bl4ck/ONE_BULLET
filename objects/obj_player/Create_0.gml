@@ -247,8 +247,17 @@ increase_max_hp = function(amount)
 // =====================
 combo_count = 0;
 combo_heat = 0;
-combo_timer_max = room_speed; // one second at current room speed
+combo_timer_max = room_speed; 
 combo_timer = 0;
+combo_ui_pop = 0;
+combo_ui_flash = 0;
+combo_ui_end = 0;
+combo_ui_bar = 0;
+combo_ui_bar_flash = 0;
+combo_ui_milestone = 0;
+combo_ui_milestone_age = 0;
+combo_ui_milestone_power = 0;
+combo_ui_last_count = 0;
 
 // =====================
 // PLAYER STATE DEFAULTS
@@ -258,7 +267,7 @@ input_locked = false;
 invuln = 0;
 hit_flash_timer = 0;
 
-// Base movement and dash tuning used by Step and upgrades.
+
 if (!variable_global_exists("player_move_speed_bonus")) global.player_move_speed_bonus = 0;
 if (!variable_global_exists("player_dash_time_bonus")) global.player_dash_time_bonus = 0;
 
@@ -282,13 +291,18 @@ death_cam_locked = false;
 death_cam_x = x;
 death_cam_y = y;
 
-// Fallback bullet spawn layer used in Step when firing/orbiting.
+
 shoot_layer = layer;
 if (layer_exists("Instances")) shoot_layer = "Instances";
 
 last_sprite = sprite_index;
 sprite_timer = 0;
-// Visual movement sway: phase follows distance traveled, not elapsed time.
+
 move_bounce_phase = 0;
 move_bounce_dir = 0;
 move_bounce_active = false;
+
+dash_fx_was_dashing = false;
+dash_trail_timer = 0;
+walk_dust_timer = 0;
+dash_flash_timer = 0;

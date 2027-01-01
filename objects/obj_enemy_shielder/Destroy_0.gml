@@ -18,6 +18,7 @@ if (instance_exists(obj_player)) {
         combo_count += 1;
         combo_timer = combo_timer_max;
         combo_heat = clamp(combo_count / 10, 0, 1);
+        scr_combo_kill_feedback(id);
     }
 }
 
