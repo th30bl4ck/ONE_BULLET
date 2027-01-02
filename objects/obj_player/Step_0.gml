@@ -29,6 +29,11 @@ if (!variable_global_exists("liquid_lead")) global.liquid_lead = false;
 
 if (global.note_open) exit;
 
+var player_spawn_layer = layer;
+if (!layer_exists(player_spawn_layer) && layer_exists("Instances")) {
+    player_spawn_layer = "Instances";
+}
+
 
 
 // =========================
@@ -209,9 +214,11 @@ if (keyboard_check_pressed(vk_shift) && dash_cd_timer <= 0 && !is_dashing) {
     dash_fx_was_dashing = true;
     dash_trail_timer = 0;
     dash_flash_timer = 3;
-    var dash_ring = instance_create_layer(x, y, layer, obj_dash_ring);
-    dash_ring.depth = depth + 2;
-    dash_ring.ring_colour = c_white;
+    if (layer_exists(player_spawn_layer)) {
+        var dash_ring = instance_create_layer(x, y, player_spawn_layer, obj_dash_ring);
+        dash_ring.depth = depth + 2;
+        dash_ring.ring_colour = c_white;
+    }
     scr_bullet_fx_emit(x, y, 8, dash_dir + 180, 180, 2.1, 9, c_white, layer);
     scr_bullet_fx_emit(x, y, 3, dash_dir + 180, 180, 3.0, 7, c_white, layer);
 }
@@ -314,22 +321,26 @@ if (is_dashing) {
         dash_trail_timer = 0;
         var trail_count = instance_number(obj_player_afterimage);
         if (trail_count < 10) {
-            var ghost = instance_create_layer(x, y, layer, obj_player_afterimage);
-            ghost.sprite_index = sprite_index;
-            ghost.image_index = image_index;
-            ghost.image_xscale = image_xscale;
-            ghost.image_yscale = image_yscale;
-            ghost.image_angle = image_angle;
-            ghost.depth = depth + 1;
+            if (layer_exists(player_spawn_layer)) {
+                var ghost = instance_create_layer(x, y, player_spawn_layer, obj_player_afterimage);
+                ghost.sprite_index = sprite_index;
+                ghost.image_index = image_index;
+                ghost.image_xscale = image_xscale;
+                ghost.image_yscale = image_yscale;
+                ghost.image_angle = image_angle;
+                ghost.depth = depth + 1;
+            }
         }
         scr_bullet_fx_emit(x - lengthdir_x(5, dash_dir), y - lengthdir_y(5, dash_dir), 1, dash_dir + 180, 24, 1.3, 7, c_white, layer, true);
     }
 }
 
 if (dash_fx_was_dashing && !is_dashing) {
-    var end_ring = instance_create_layer(x, y, layer, obj_dash_ring);
-    end_ring.depth = depth + 2;
-    end_ring.ring_colour = c_yellow;
+    if (layer_exists(player_spawn_layer)) {
+        var end_ring = instance_create_layer(x, y, player_spawn_layer, obj_dash_ring);
+        end_ring.depth = depth + 2;
+        end_ring.ring_colour = c_yellow;
+    }
     scr_bullet_fx_emit(x, y, 6, dash_dir + 180, 180, 1.8, 10, c_yellow, layer);
     scr_bullet_fx_emit(x, y, 2, dash_dir + 180, 180, 2.7, 8, c_white, layer);
     dash_fx_was_dashing = false;
@@ -373,7 +384,11 @@ if (can_shoot && bullet_pickup_shoot_timer <= 0 && (mouse_check_button_pressed(m
     scr_bullet_fx_emit(bx, by, 7, dir, 32, 2.4, 9, c_yellow, layer);
     scr_bullet_fx_emit(bx, by, 2, dir, 12, 1.1, 12, c_white, layer);
 
-    bullet_id = instance_create_layer(bx, by, shoot_layer, obj_bullet);
+    var bullet_spawn_layer = shoot_layer;
+    if (!layer_exists(bullet_spawn_layer)) bullet_spawn_layer = player_spawn_layer;
+    if (!layer_exists(bullet_spawn_layer)) bullet_spawn_layer = "Instances";
+    if (!layer_exists(bullet_spawn_layer)) exit;
+    bullet_id = instance_create_layer(bx, by, bullet_spawn_layer, obj_bullet);
     bullet_id.direction = dir;
     bullet_id.speed = global.player_bullet_speed;
     bullet_id.owner = id;
